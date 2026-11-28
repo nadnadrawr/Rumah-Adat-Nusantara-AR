@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kartu Edukasi — Rumah Adat Nusantara AR</title>
+  <style>
+    @font-face { font-family: "Inter Local"; src: url("assets/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Relationship of Melodrame"; src: url("assets/fonts/relationship-of-melodrame.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6f0; color: #193b31; font-family: "Inter Local", Inter, Arial, sans-serif; }
+    header { display: block; padding: 26px max(22px, calc((100% - 1100px)/2)) 54px; background: linear-gradient(130deg, #103729, #35664b); color: #fff; }
+    .header-inner { max-width: 1100px; margin: 0 auto; }
+    .back-link { display: inline-flex; gap: 10px; align-items: center; padding: 8px 0; color: #f4ebd2; font-weight: 650; font-size: 13px; text-decoration: none; }
+    .back-link svg { flex: none; width: 20px; height: 20px; }
+    .header-title { margin-top: 34px; }
+    .eyebrow { margin: 0 0 10px; color: #dce7d2; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+    h1 { margin: 0 0 10px; font-family: "Inter Local", Inter, Arial, sans-serif; font-size: clamp(31px, 4vw, 46px); font-weight: 750; letter-spacing: -.045em; }
+    .script-title { display: inline-block; font-family: "Relationship of Melodrame", Georgia, serif; font-size: 1.2em; font-weight: 400; color: #f1ddb0; letter-spacing: 0; }
+    .subtitle { margin: 0; color: #dce8d8; line-height: 1.6; font-size: 13px; }
+    main { width: min(100% - 36px, 1100px); margin: 32px auto 64px; }
+    .instructions { background: #fff; border: 1px solid #dbe7d8; border-radius: 10px; padding: 23px 27px; margin-bottom: 28px; color: #536b5c; line-height: 1.65; font-size: 13px; }
+    .instructions p { margin: 0 0 8px; }
+    .print-button { background: #22533e; border: 0; border-radius: 8px; padding: 13px 20px; color: #fff; margin-top: 10px; cursor: pointer; font: inherit; font-weight: 750; }
+    .cards-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 21px; }
+    .card-entry { min-width: 0; background: #fff; border: 1px solid #dbe7d8; border-radius: 10px; padding: 12px; box-shadow: 0 8px 25px #1d47320c; }
+    .card-entry img { display: block; width: 100%; height: auto; }
+    .card-entry p { margin: 14px 3px 4px; font-weight: 750; font-size: 14px; }
+    .card-entry a { display: inline-block; margin: 7px 3px 4px; color: #276249; font-size: 12px; font-weight: 700; }
+    footer { color: #829486; font-size: 11px; text-align: center; margin-top: 30px; }
+    @media (max-width: 760px) { .cards-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } header { padding: 22px 22px 42px; } .header-title { margin-top: 30px; } }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { margin: 0; padding: 0; background: white; }
+      header, .instructions, footer, .card-entry p, .card-entry a { display: none !important; }
+      main { width: 100%; margin: 0; padding: 0; }
+      .cards-grid { display: grid; grid-template-columns: repeat(2,91mm); gap: 6mm 7mm; justify-content: center; }
+      .card-entry { width: 91mm; height: 125.1mm; margin: 0; padding: 0; border-radius: 0; box-shadow: none; page-break-inside: avoid; }
+      .card-entry img { width: 91mm; height: 125.1mm; object-fit: fill; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="back-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Kembali ke aplikasi</span></a>
+      <div class="header-title"><p class="eyebrow">KOLEKSI KARTU 01—04</p><h1>Empat Kartu <span class="script-title">Nusantara</span></h1><p class="subtitle">Cetak kartu atau tampilkan di perangkat lain untuk dipindai aplikasi.</p></div>
+    </div>
+  </header>
+  <main>
+    <section class="instructions">
+      <p><strong>Cara menyiapkan kartu:</strong> tekan tombol cetak, pilih kertas A4, aktifkan grafik latar dan gunakan skala 100% bila tersedia. Empat kartu akan disusun dalam satu lembar.</p>
+      <p>Jika tidak punya printer, buka halaman ini di laptop atau HP kedua, lalu pindai menggunakan kamera HP yang menjalankan aplikasi. Pastikan seluruh permukaan kartu terlihat dan pencahayaan tidak memantul.</p>
+      <button class="print-button" type="button" onclick="window.print()">Cetak 4 kartu (A4) →</button>
+    </section>
+    <div class="cards-grid">
+      <article class="card-entry"><img src="assets/cards/kartu_joglo.png" alt="Kartu AR Rumah Joglo"><p>01 · Rumah Joglo</p><a href="assets/cards/kartu_joglo.png" download="Kartu_AR_Joglo.png">Unduh PNG</a></article>
+      <article class="card-entry"><img src="assets/cards/kartu_gadang.png" alt="Kartu AR Rumah Gadang"><p>02 · Rumah Gadang</p><a href="assets/cards/kartu_gadang.png" download="Kartu_AR_Gadang.png">Unduh PNG</a></article>
+      <article class="card-entry"><img src="assets/cards/kartu_baduy.png" alt="Kartu AR Rumah Baduy"><p>03 · Rumah Baduy</p><a href="assets/cards/kartu_baduy.png" download="Kartu_AR_Baduy.png">Unduh PNG</a></article>
+      <article class="card-entry"><img src="assets/cards/kartu_honai.png" alt="Kartu AR Rumah Honai"><p>04 · Rumah Honai</p><a href="assets/cards/kartu_honai.png" download="Kartu_AR_Honai.png">Unduh PNG</a></article>
+    </div>
+    <footer>Rumah Adat Nusantara AR · Rancangan edukasi untuk Project B — Augmented Reality Card</footer>
+  </main>
+</body>
+</html>

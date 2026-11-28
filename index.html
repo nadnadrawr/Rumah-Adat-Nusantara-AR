@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153b2c">
+  <meta name="description" content="Media edukasi Rumah Adat Nusantara menggunakan Augmented Reality berbasis kartu. Pindai kartu dan lihat rumah adat dalam 3D.">
+  <title>Rumah Adat Nusantara AR — Kartu Edukasi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/aframe.min.js"></script>
+  <script src="vendor/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+  <!-- Camera and the generated image targets are handled by MindAR. -->
+  <a-scene id="ar-scene" embedded
+    mindar-image="imageTargetSrc: assets/cards/targets.mind; autoStart: false; maxTrack: 1; uiError: no; uiLoading: no; uiScanning: no;"
+    color-space="sRGB"
+    renderer="colorManagement: true; antialias: true; alpha: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    loading-screen="enabled: false">
+    <a-assets timeout="60000"></a-assets>
+    <a-light type="ambient" color="#fff8e9" intensity="1.25"></a-light>
+    <a-light type="directional" color="#ffffff" intensity="1.05" position="-1 2 3"></a-light>
+    <a-camera position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera>
+
+    <a-entity id="target-joglo" mindar-image-target="targetIndex: 0">
+      <a-entity class="house-base" position="0 -0.05 0.08" rotation="40 0 0">
+        <a-entity id="spin-joglo"></a-entity>
+      </a-entity>
+    </a-entity>
+    <a-entity id="target-gadang" mindar-image-target="targetIndex: 1">
+      <a-entity class="house-base" position="0 -0.05 0.08" rotation="40 0 0">
+        <a-entity id="spin-gadang">
+          <a-entity id="model-gadang"></a-entity>
+        </a-entity>
+      </a-entity>
+    </a-entity>
+    <a-entity id="target-baduy" mindar-image-target="targetIndex: 2">
+      <a-entity class="house-base" position="0 -0.05 0.08" rotation="40 0 0">
+        <a-entity id="spin-baduy">
+          <a-entity id="model-baduy"></a-entity>
+        </a-entity>
+      </a-entity>
+    </a-entity>
+    <a-entity id="target-honai" mindar-image-target="targetIndex: 3">
+      <a-entity class="house-base" position="0 -0.05 0.08" rotation="40 0 0">
+        <a-entity id="spin-honai">
+          <a-entity id="model-honai"></a-entity>
+        </a-entity>
+      </a-entity>
+    </a-entity>
+  </a-scene>
+
+  <header class="app-header">
+    <div class="logo-lockup"><span>RUMAH ADAT</span><span class="logo-separator" aria-hidden="true"></span><span class="logo-ar">NUSANTARA AR</span></div>
+    <span id="camera-status" class="status-badge" role="status" aria-live="polite">Belum memindai</span>
+  </header>
+
+  <main>
+    <section id="welcome" class="welcome-screen" aria-labelledby="welcome-title">
+      <div class="welcome-content">
+        <div class="welcome-copy">
+          <p class="eyebrow">EKSPLORASI BUDAYA DALAM AUGMENTED REALITY</p>
+          <h1 id="welcome-title"><span class="title-main">Rumah Adat</span><span class="title-script">Nusantara</span></h1>
+          <p class="intro-text">Empat rumah adat, empat cerita dari Indonesia. Pindai kartu dan amati detail arsitekturnya lewat model 3D yang hadir di sekitarmu.</p>
+          <div class="welcome-actions">
+            <button class="primary-button" id="btn-start" type="button">Mulai Pindai Kartu <span aria-hidden="true">↗</span></button>
+            <a class="secondary-button" href="cards.html" target="_blank" rel="noopener">Lihat &amp; cetak kartu <span aria-hidden="true">→</span></a>
+          </div>
+          <p id="welcome-error" class="welcome-error" role="alert" hidden></p>
+          <p class="privacy-note">Akses kamera hanya digunakan selama sesi pemindaian.</p>
+        </div>
+        <div class="welcome-visual">
+          <div class="collection-heading"><span>JELAJAHI KOLEKSI KARTU</span><span>04 RUMAH ADAT INDONESIA</span></div>
+          <div class="preview-grid" aria-label="Empat kartu edukasi rumah adat">
+            <figure tabindex="0"><img src="assets/cards/kartu_joglo.png" alt="Kartu Rumah Joglo" loading="eager"><figcaption><span>01</span> Rumah Joglo</figcaption></figure>
+            <figure tabindex="0"><img src="assets/cards/kartu_gadang.png" alt="Kartu Rumah Gadang" loading="eager"><figcaption><span>02</span> Rumah Gadang</figcaption></figure>
+            <figure tabindex="0"><img src="assets/cards/kartu_baduy.png" alt="Kartu Rumah Baduy" loading="eager"><figcaption><span>03</span> Rumah Baduy</figcaption></figure>
+            <figure tabindex="0"><img src="assets/cards/kartu_honai.png" alt="Kartu Rumah Honai" loading="eager"><figcaption><span>04</span> Rumah Honai</figcaption></figure>
+          </div>
+          <p class="collection-note">Empat kartu untuk satu perjalanan mengenal arsitektur Nusantara.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="scanner-ui" class="scanner-ui" hidden aria-label="Pemindaian kartu AR">
+      <div class="scanner-top">
+        <div class="scan-instruction" id="scan-instruction" role="status" aria-live="polite">
+          <span id="scan-instruction-text">Arahkan kamera ke salah satu kartu AR</span>
+        </div>
+      </div>
+      <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="active-house" class="active-house" hidden>
+        <div class="house-heading"><span id="house-number">KARTU 01</span><span id="house-location">INDONESIA</span></div>
+        <h2 id="house-name">Rumah Adat</h2>
+        <p id="house-excerpt"></p>
+        <div class="action-row">
+          <button id="btn-left" type="button" aria-label="Putar rumah ke kiri"><span class="control-icon" aria-hidden="true">↶</span><span>Putar kiri</span></button>
+          <button id="btn-zoom" type="button" aria-label="Perbesar model rumah" aria-pressed="false"><span class="control-icon zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></span><span id="zoom-label">Zoom</span></button>
+          <button id="btn-right" type="button" aria-label="Putar rumah ke kanan"><span class="control-icon" aria-hidden="true">↷</span><span>Putar kanan</span></button>
+        </div>
+        <button id="btn-info" class="learn-button" type="button">Pelajari rumah <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="scanner-bottom" class="scanner-bottom">
+        <button id="btn-help" type="button">Cara pakai</button>
+        <a href="cards.html" target="_blank" rel="noopener">Kartu AR <span aria-hidden="true">→</span></a>
+        <button id="btn-stop" type="button">Tutup kamera</button>
+      </div>
+    </section>
+
+    <section id="info-sheet" class="sheet-overlay" hidden aria-label="Informasi rumah adat">
+      <div class="sheet-backdrop" id="info-backdrop"></div>
+      <article class="info-sheet" role="dialog" aria-modal="true" aria-labelledby="info-title">
+        <div class="sheet-grip"></div>
+        <div class="sheet-head"><span class="eyebrow">KENALI ARSITEKTUR NUSANTARA</span><button id="btn-close-info" type="button" aria-label="Tutup informasi">×</button></div>
+        <h2 id="info-title"></h2>
+        <p id="info-region" class="info-region"></p>
+        <p id="info-description" class="info-description"></p>
+        <h3>Ciri khas rumah adat</h3>
+        <div id="info-facts" class="facts-list"></div>
+        <button id="btn-back-scan" class="primary-button" type="button">Kembali ke pemindaian</button>
+      </article>
+    </section>
+
+    <section id="help-sheet" class="sheet-overlay" hidden aria-label="Panduan penggunaan">
+      <div class="sheet-backdrop" id="help-backdrop"></div>
+      <article class="info-sheet help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="sheet-grip"></div>
+        <div class="sheet-head"><span class="eyebrow">PANDUAN SINGKAT</span><button id="btn-close-help" type="button" aria-label="Tutup panduan">×</button></div>
+        <h2 id="help-title">Cara memakai AR Card</h2>
+        <ol>
+          <li>Buka <strong>Kartu AR</strong> di perangkat lain atau cetak keempat kartu.</li>
+          <li>Tekan <strong>Mulai Pindai Kartu</strong> dan izinkan kamera belakang.</li>
+          <li>Arahkan kamera ke seluruh permukaan satu kartu dengan pencahayaan cukup.</li>
+          <li>Model 3D akan tampil mengikuti posisi kartu. Putar model dan buka info edukasi.</li>
+          <li>Ganti kartu untuk melihat rumah adat lainnya.</li>
+        </ol>
+        <p class="info-note">Gunakan HTTPS atau localhost agar izin kamera dapat berfungsi. Pengujian paling baik dilakukan pada Chrome Android atau Safari iOS versi terbaru.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
